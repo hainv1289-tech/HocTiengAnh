@@ -1439,7 +1439,7 @@ async function lookupWord(word) {
   const w = cleanWord(word), parts = w.split(/[\s-]+/).filter(Boolean); if (!w) return null;
   const whole = await both(w); if (whole || parts.length < 2) return whole;
   const each = await Promise.all(parts.map(both)); if (each.some(x => !x)) return null;
-  const weak = { a: 'ə', an: 'ən', the: 'ðə', to: 'tə', of: 'əv', and: 'ənd', for: 'fə', at: 'ət', from: 'frəm', some: 'səm' };  // inside a phrase
+  const weak = { a: 'ə', an: 'ən', the: 'ðə', to: 'tə', of: 'əv', and: 'ənd', for: 'fə', at: 'ət', from: 'frəm', some: 'səm', are: 'ə' };  // inside a phrase
   return { ipa: each.map((x, i) => weak[parts[i]] || x.ipa).join(' '), au: '' };
 }
 /* Words already in the children's topics that still have no phonetics (the lookup failed, the page closed mid-lookup,
